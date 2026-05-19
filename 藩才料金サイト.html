@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>藩才 会員制度｜二俣に、人生が動く場所を</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E8326C;
+    --pink-light: #F58BA8;
+    --pink-pale: #FCE5EC;
+    --gold: #C9A14B;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EBD0;
+    --purple: #3B1551;
+    --purple-mid: #5B2A86;
+    --purple-light: #8B5FB8;
+    --cream: #F8F2E6;
+    --ink: #1A1410;
+    --ink-soft: #4A3F38;
+    --paper: #FBF6EC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+    font-weight: 400;
+  }
+
+  /* paper grain background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(232, 50, 108, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(59, 21, 81, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ============== NAV ============== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(251, 246, 236, 0.7);
+    border-bottom: 1px solid rgba(59, 21, 81, 0.08);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--purple);
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo-mark {
+    width: 28px;
+    height: 28px;
+    position: relative;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--pink); }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+  }
+
+  /* ============== HERO ============== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(201, 161, 75, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(ellipse, rgba(232, 50, 108, 0.12) 0%, transparent 60%);
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 3;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-vertical-line {
+    position: absolute;
+    top: 100px;
+    right: 8%;
+    z-index: 3;
+    writing-mode: vertical-rl;
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--purple);
+    opacity: 0.5;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--pink);
+    font-size: 22px;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeIn 1s 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '— ';
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 32px;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: slideUp 1.2s 0.4s forwards;
+  }
+
+  .hero-title .accent {
+    color: var(--pink);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title .accent::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: drawLine 1s 1.4s forwards;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    line-height: 2;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeIn 1s 0.7s forwards;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 1s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 18px 36px;
+    border: none;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover {
+    background: var(--pink);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(232, 50, 108, 0.3);
+  }
+
+  .btn-primary::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::after {
+    transform: translateX(4px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 18px 36px;
+    border: 1px solid var(--ink);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* hero visual */
+  .hero-visual {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.5s 1s forwards;
+  }
+
+  .hero-stamp {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: var(--pink);
+    color: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 700;
+    transform: rotate(-12deg);
+    box-shadow: 0 20px 50px rgba(232, 50, 108, 0.3);
+    top: 60px;
+    right: 0;
+    z-index: 3;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-stamp .num {
+    font-size: 36px;
+    line-height: 1;
+  }
+  .hero-stamp .label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    margin-top: 4px;
+  }
+  .hero-stamp .small {
+    font-size: 10px;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 380px;
+    height: 500px;
+  }
+
+  .stack-card {
+    position: absolute;
+    width: 280px;
+    background: var(--cream);
+    border: 1px solid rgba(59, 21, 81, 0.1);
+    padding: 32px;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px rgba(59, 21, 81, 0.15);
+  }
+
+  .stack-card-1 {
+    top: 0;
+    left: 0;
+    transform: rotate(-6deg);
+    z-index: 1;
+  }
+
+  .stack-card-2 {
+    top: 40px;
+    left: 60px;
+    transform: rotate(3deg);
+    background: var(--purple);
+    color: var(--cream);
+    z-index: 2;
+  }
+
+  .stack-card-3 {
+    top: 100px;
+    left: 40px;
+    transform: rotate(-2deg);
+    background: var(--gold);
+    color: var(--ink);
+    z-index: 3;
+  }
+
+  .stack-mark {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 80px;
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .stack-name {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    margin-bottom: 8px;
+  }
+
+  .stack-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes drawLine {
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: rotate(-12deg) translateY(0); }
+    50% { transform: rotate(-9deg) translateY(-10px); }
+  }
+
+  @media (max-width: 968px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { height: 480px; }
+    .hero-vertical-line { display: none; }
+    .hero-card-stack { width: 320px; height: 440px; }
+    .stack-card { width: 240px; padding: 24px; }
+  }
+
+  /* ============== SECTION HEADER ============== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+    padding: 0 40px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--pink);
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4.5vw, 52px);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .section-lead {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ============== STORY ============== */
+  .story {
+    padding: 140px 40px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+    position: relative;
+    z-index: 3;
+  }
+
+  .story-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .story-text h3 {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 36px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .story-text p {
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+
+  .story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .stat-card {
+    background: var(--cream);
+    border-left: 3px solid var(--pink);
+    padding: 24px;
+  }
+
+  .stat-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--purple);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card .label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+
+  .story-visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .story-square {
+    position: absolute;
+    background: var(--gold);
+    top: 0;
+    left: 20px;
+    width: 280px;
+    height: 280px;
+  }
+
+  .story-square-2 {
+    position: absolute;
+    background: var(--purple);
+    bottom: 0;
+    right: 0;
+    width: 240px;
+    height: 240px;
+  }
+
+  .story-quote {
+    position: absolute;
+    bottom: 80px;
+    left: 60px;
+    background: var(--cream);
+    padding: 32px 36px;
+    box-shadow: 0 20px 40px rgba(59, 21, 81, 0.15);
+    z-index: 2;
+    max-width: 320px;
+    border-radius: 2px;
+  }
+
+  .story-quote::before {
+    content: '「';
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 60px;
+    color: var(--pink);
+    line-height: 0.5;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .story-quote p {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  @media (max-width: 968px) {
+    .story { padding: 80px 24px; }
+    .story-grid { grid-template-columns: 1fr; gap: 60px; }
+    .story-visual { height: 420px; }
+    .story-square { width: 220px; height: 220px; }
+    .story-square-2 { width: 200px; height: 200px; }
+    .story-quote { max-width: 280px; padding: 24px; left: 30px; }
+  }
+
+  /* ============== PLANS - PERSONAL ============== */
+  .plans {
+    padding: 140px 40px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .plans-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .plan-card {
+    background: var(--cream);
+    padding: 48px 36px;
+    position: relative;
+    border-radius: 4px;
+    transition: all 0.4s;
+    border: 1px solid rgba(59, 21, 81, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(59, 21, 81, 0.15);
+  }
+
+  .plan-kanji {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 120px;
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .plan-card.me .plan-kanji { color: var(--pink); }
+  .plan-card.kuki .plan-kanji { color: var(--purple); }
+  .plan-card.hana .plan-kanji { color: var(--gold); }
+
+  .plan-reading {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .plan-tagline {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 22px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed rgba(59, 21, 81, 0.2);
+  }
+
+  .plan-price .yen {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .plan-price .unit {
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 36px;
+    flex-grow: 1;
+  }
+
+  .plan-features li {
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.7;
+  }
+
+  .plan-features li::before {
+    content: '◆';
+    color: var(--pink);
+    font-size: 10px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .plan-card.kuki .plan-features li::before { color: var(--purple); }
+  .plan-card.hana .plan-features li::before { color: var(--gold); }
+
+  .plan-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .plan-btn:hover {
+    background: var(--pink);
+  }
+
+  .plan-card.kuki { background: linear-gradient(180deg, var(--cream) 0%, #F0EAFB 100%); }
+  .plan-card.hana {
+    background: linear-gradient(180deg, var(--ink) 0%, var(--purple) 100%);
+    color: var(--cream);
+  }
+  .plan-card.hana .plan-reading,
+  .plan-card.hana .plan-tagline,
+  .plan-card.hana .plan-features li { color: rgba(248, 242, 230, 0.85); }
+  .plan-card.hana .plan-price .yen { color: var(--gold-light); }
+  .plan-card.hana .plan-price .unit { color: rgba(248, 242, 230, 0.7); }
+  .plan-card.hana .plan-price { border-bottom-color: rgba(248, 242, 230, 0.2); }
+  .plan-card.hana .plan-btn {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .plan-card.hana .plan-btn:hover {
+    background: var(--gold-light);
+  }
+
+  .hana-badge {
+    position: absolute;
+    top: -14px;
+    right: 24px;
+    background: var(--pink);
+    color: var(--cream);
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 968px) {
+    .plans { padding: 80px 24px; }
+    .plans-grid { grid-template-columns: 1fr; gap: 24px; }
+    .plan-kanji { font-size: 96px; }
+  }
+
+  /* ============== HANA - GATE SECTION ============== */
+  .gate-section {
+    padding: 140px 40px;
+    background: linear-gradient(180deg, var(--ink) 0%, #0A0508 100%);
+    color: var(--cream);
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  .gate-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201, 161, 75, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .gate-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .gate-section .section-eyebrow { color: var(--gold-light); }
+  .gate-section .section-title { color: var(--cream); }
+  .gate-section .section-lead { color: rgba(248, 242, 230, 0.7); }
+
+  .gate-stage {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .gate-visual-wrap {
+    position: relative;
+    height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gate-svg {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    transition: all 0.6s;
+  }
+
+  /* gate elements */
+  #gateLeft, #gateRight {
+    transform-origin: var(--origin, center);
+    transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  #gateLeft { --origin: 105px 280px; }
+  #gateRight { --origin: 275px 280px; }
+
+  .gate-stage.opened #gateLeft {
+    transform: perspective(800px) rotateY(-75deg) translateX(-10px);
+  }
+
+  .gate-stage.opened #gateRight {
+    transform: perspective(800px) rotateY(75deg) translateX(10px);
+  }
+
+  #gateChains {
+    transition: all 1s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  .gate-stage.unlocking #gateChains {
+    animation: chainShake 0.6s;
+  }
+
+  .gate-stage.opened #gateChains {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  #gatePadlock {
+    transition: all 0.6s;
+    transform-origin: 190px 240px;
+  }
+
+  .gate-stage.unlocking #gatePadlock {
+    animation: padlockRattle 0.5s;
+  }
+
+  .gate-stage.opened #gatePadlock {
+    opacity: 0;
+    transform: translateY(60px) rotate(45deg);
+  }
+
+  #gateLight {
+    opacity: 0;
+    transition: opacity 1.5s 0.6s;
+  }
+
+  .gate-stage.opened #gateLight {
+    opacity: 1;
+  }
+
+  @keyframes chainShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+
+  @keyframes padlockRattle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+
+  .gate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gate-step {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid rgba(201, 161, 75, 0.2);
+    border-radius: 4px;
+    background: rgba(248, 242, 230, 0.03);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s;
+  }
+
+  .gate-step:hover {
+    border-color: var(--gold-light);
+    background: rgba(248, 242, 230, 0.06);
+  }
+
+  .gate-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: var(--gold-light);
+    line-height: 1;
+    font-weight: 600;
+    min-width: 60px;
+  }
+
+  .gate-step-body h4 {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--cream);
+  }
+
+  .gate-step-body p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(248, 242, 230, 0.65);
+  }
+
+  .gate-cta {
+    margin-top: 16px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 22px 36px;
+    border: none;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .gate-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+
+  .gate-cta:hover::before {
+    transform: translateX(100%);
+  }
+
+  .gate-cta:hover {
+    background: var(--gold-light);
+    box-shadow: 0 10px 30px rgba(201, 161, 75, 0.4);
+  }
+
+  .gate-cta:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .gate-status {
+    font-size: 13px;
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .gate-status.visible { opacity: 1; }
+
+  @media (max-width: 968px) {
+    .gate-section { padding: 80px 24px; }
+    .gate-stage { grid-template-columns: 1fr; gap: 40px; }
+    .gate-visual-wrap { height: 420px; }
+  }
+
+  /* ============== CORPORATE TIERS ============== */
+  .corporate {
+    padding: 140px 40px;
+    background: var(--paper);
+    position: relative;
+    z-index: 3;
+  }
+
+  .corp-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .corp-card {
+    background: var(--cream);
+    padding: 36px 24px;
+    border-radius: 4px;
+    border-top: 4px solid var(--gold);
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .corp-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(59, 21, 81, 0.12);
+  }
+
+  .corp-card.t1 { border-top-color: var(--pink-light); }
+  .corp-card.t2 { border-top-color: var(--pink); }
+  .corp-card.t3 { border-top-color: var(--purple-mid); }
+  .corp-card.t4 {
+    border-top-color: var(--gold);
+    background: linear-gradient(180deg, var(--cream) 0%, #F8EFDC 100%);
+  }
+
+  .corp-tier {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .corp-kanji {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .corp-reading {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    letter-spacing: 0.15em;
+  }
+
+  .corp-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--purple);
+    margin-bottom: 4px;
+  }
+
+  .corp-price-unit {
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+
+  .corp-features {
+    list-style: none;
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(59, 21, 81, 0.1);
+    flex-grow: 1;
+  }
+
+  .corp-features li {
+    padding: 8px 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.7;
+  }
+
+  .corp-features li::before {
+    content: '●';
+    color: var(--gold);
+    font-size: 8px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 968px) {
+    .corporate { padding: 80px 24px; }
+    .corp-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  }
+  @media (max-width: 560px) {
+    .corp-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============== FUNNEL ============== */
+  .funnel {
+    padding: 140px 40px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+    position: relative;
+    z-index: 3;
+  }
+
+  .funnel-flow {
+    max-width: 900px;
+    margin: 60px auto 0;
+    position: relative;
+  }
+
+  .funnel-step {
+    background: var(--cream);
+    border: 1px solid rgba(59, 21, 81, 0.1);
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+
+  .funnel-step:hover {
+    transform: translateX(8px);
+    border-color: var(--pink);
+  }
+
+  .funnel-step .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--gold);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .funnel-step .step-body h4 {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .funnel-step .step-body p {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .funnel-step .step-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--purple);
+    font-weight: 600;
+  }
+
+  .funnel-arrow {
+    text-align: center;
+    color: var(--pink);
+    font-size: 24px;
+    margin: -8px 0;
+  }
+
+  @media (max-width: 768px) {
+    .funnel { padding: 80px 24px; }
+    .funnel-step { grid-template-columns: auto 1fr; gap: 16px; padding: 20px; }
+    .funnel-step .step-price { grid-column: 1 / -1; text-align: right; font-size: 18px; }
+  }
+
+  /* ============== FOOTER ============== */
+  footer {
+    background: var(--ink);
+    color: rgba(248, 242, 230, 0.7);
+    padding: 80px 40px 40px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .footer-col a {
+    color: rgba(248, 242, 230, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--pink-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(248, 242, 230, 0.1);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    footer { padding: 60px 24px 30px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
+  /* ============== MODAL ============== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 5, 8, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal {
+    background: var(--cream);
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 4px;
+    padding: 56px 48px;
+    position: relative;
+    transform: translateY(40px);
+    transition: transform 0.5s;
+    border-top: 4px solid var(--gold);
+  }
+
+  .modal-overlay.active .modal {
+    transform: translateY(0);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .modal-close:hover { color: var(--pink); }
+
+  .modal h3 {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .modal-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--pink);
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(59, 21, 81, 0.2);
+    background: var(--paper);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    border-radius: 2px;
+    transition: border-color 0.3s;
+    color: var(--ink);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--pink);
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 12px;
+    border-radius: 2px;
+  }
+
+  .form-submit:hover {
+    background: var(--pink);
+  }
+
+  .modal-success {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .modal-success .check {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 24px;
+  }
+
+  .modal-success h3 {
+    margin-bottom: 16px;
+  }
+
+  .modal-success p {
+    color: var(--ink-soft);
+    line-height: 2;
+    font-size: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .modal { padding: 40px 28px; }
+  }
+
+  /* logo SVG mark */
+  .logo-mark-svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg class="logo-mark-svg" viewBox="0 0 40 40">
+        <ellipse cx="20" cy="14" rx="6" ry="8" fill="#E8326C"/>
+        <rect x="18.5" y="16" width="3" height="20" fill="#3B1551"/>
+        <text x="20" y="33" text-anchor="middle" font-family="Shippori Mincho B1" font-size="9" font-weight="800" fill="#C9A14B">BZ</text>
+      </svg>
+    </div>
+    藩才
+  </div>
+  <div class="nav-links">
+    <a href="#story">物語</a>
+    <a href="#plans">個人会員</a>
+    <a href="#gate">花プラン</a>
+    <a href="#corporate">法人会員</a>
+    <a href="#funnel">参加の流れ</a>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vertical-line">石川県金沢市二俣町 ・ 関係人口10,000人計画</div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">A community for those who move</div>
+      <h1 class="hero-title">
+        二俣に、<br>
+        <span class="accent">人生が動く</span><br>
+        場所を。
+      </h1>
+      <p class="hero-subtitle">
+        過疎集落・二俣町を舞台に、大学生・社会人・企業が交差する関係人口型コミュニティ「藩才（ばんざい）」。<br>
+        やりたいことはあるのに、平日の疲弊で動けない。そんなあなたが、自分の人生を動かしに来る場所です。
+      </p>
+      <div class="hero-cta-group">
+        <a href="#plans" class="btn-primary">会員プランを見る</a>
+        <a href="#story" class="btn-secondary">藩才の物語</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stamp">
+        <div class="num">3</div>
+        <div class="label">PLANS</div>
+        <div class="small">+ 法人4ティア</div>
+      </div>
+      <div class="hero-card-stack">
+        <div class="stack-card stack-card-1">
+          <div class="stack-mark" style="color: var(--pink);">芽</div>
+          <div class="stack-name">M E</div>
+          <div class="stack-price">¥2,980 / mo</div>
+        </div>
+        <div class="stack-card stack-card-2">
+          <div class="stack-mark" style="color: var(--gold-light);">茎</div>
+          <div class="stack-name">K U K I</div>
+          <div class="stack-price">¥4,980 / mo</div>
+        </div>
+        <div class="stack-card stack-card-3">
+          <div class="stack-mark" style="color: var(--purple);">花</div>
+          <div class="stack-name">H A N A</div>
+          <div class="stack-price">¥10,000 / mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== STORY ============== -->
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="section-eyebrow" style="text-align:left;">— The Story</div>
+      <h3>過疎集落の空き家から、<br>10,000人の物語が始まる。</h3>
+      <p>石川県金沢市二俣町。人口約200人の小さな集落に、無償で借り受けた2軒の空き家と、歴史ある本泉寺がある。私たちはここを「人生が動く場所」として再生する。</p>
+      <p>地域活性化ではない。大学生と社会人と企業が、本気の挑戦を持ち寄り、共に育てる場をつくる。藩才は、その挑戦を支える「藩」のような共同体だ。</p>
+      <div class="story-stats">
+        <div class="stat-card">
+          <div class="num">10,000</div>
+          <div class="label">RELATED POPULATION GOAL</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">10</div>
+          <div class="label">YEAR VISION</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-visual">
+      <div class="story-square"></div>
+      <div class="story-square-2"></div>
+      <div class="story-quote">
+        <p>「藩才（ばんざい）」とは、藩のように小さく、しかし才能が集う場所。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PERSONAL PLANS ============== -->
+<section class="plans" id="plans">
+  <div class="section-header">
+    <div class="section-eyebrow">— Personal Membership</div>
+    <h2 class="section-title">個人会員、3つの育ち方</h2>
+    <p class="section-lead">藩才のロゴは、ピンクの芽・紫の茎・金の文字。<br>その3つに、3つの会員プランを重ねた。</p>
+  </div>
+
+  <div class="plans-grid">
+    <!-- 芽 -->
+    <div class="plan-card me">
+      <div class="plan-kanji">芽</div>
+      <div class="plan-reading">— Me</div>
+      <div class="plan-tagline">二俣の物語に、<br>参加する。</div>
+      <div class="plan-price">
+        <span class="yen">¥2,980</span>
+        <span class="unit">/ 月</span>
+      </div>
+      <ul class="plan-features">
+        <li>会員限定コミュニティへの参加権</li>
+        <li>会員投票への参加権(商品・方向性決定)</li>
+        <li>藩才チャレンジ参加費 無料(食費別)</li>
+        <li>主催イベント参加費 無料(食費別)</li>
+        <li>法人募集の先行告知</li>
+        <li>月次ニュースレター</li>
+      </ul>
+      <button class="plan-btn" onclick="openForm('芽プラン','¥2,980/月')">芽プランに申し込む</button>
+    </div>
+
+    <!-- 茎 -->
+    <div class="plan-card kuki">
+      <div class="plan-kanji">茎</div>
+      <div class="plan-reading">— Kuki</div>
+      <div class="plan-tagline">二俣に、<br>足を運ぶ。</div>
+      <div class="plan-price">
+        <span class="yen">¥4,980</span>
+        <span class="unit">/ 月</span>
+      </div>
+      <ul class="plan-features">
+        <li>芽プランの全特典</li>
+        <li>月2回のメンタリング(こったん×1 / 渡邉さん×1)</li>
+        <li>議題の事前提案権</li>
+        <li>二俣往復交通費 補助(月1回)</li>
+        <li>シェアハウス短期滞在 優先予約</li>
+      </ul>
+      <button class="plan-btn" onclick="openForm('茎プラン','¥4,980/月')">茎プランに申し込む</button>
+    </div>
+
+    <!-- 花 -->
+    <div class="plan-card hana">
+      <span class="hana-badge">審 査 制</span>
+      <div class="plan-kanji">花</div>
+      <div class="plan-reading">— Hana</div>
+      <div class="plan-tagline">二俣に、<br>根を張る。</div>
+      <div class="plan-price">
+        <span class="yen">¥10,000</span>
+        <span class="unit">/ 月</span>
+      </div>
+      <ul class="plan-features">
+        <li>茎プランの全特典</li>
+        <li>マイ畑(二俣町内の専用区画)</li>
+        <li>住民との会食 年2回</li>
+        <li>シェアハウス滞在 年12泊まで無料</li>
+        <li>経営参加権(月1の経営会議に出席可)</li>
+        <li>本泉寺 歴史劇 特別席</li>
+      </ul>
+      <button class="plan-btn" onclick="scrollToGate()">山門の前へ進む →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============== GATE / HANA APPROVAL ============== -->
+<section class="gate-section" id="gate">
+  <div class="gate-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">— Hana Approval</div>
+      <h2 class="section-title">花プランは、山門の向こうにある。</h2>
+      <p class="section-lead">
+        花プランは、お金だけでは入れない。藩才の経営に近づき、地域住民と顔の見える関係を結ぶプラン。<br>
+        だから、私たちは申請者全員と面談し、お互いの覚悟を確認します。
+      </p>
+    </div>
+
+    <div class="gate-stage" id="gateStage">
+      <div class="gate-visual-wrap">
+        <svg class="gate-svg" viewBox="0 0 380 540" xmlns="http://www.w3.org/2000/svg">
+          <!-- light behind gate -->
+          <defs>
+            <radialGradient id="lightGrad" cx="50%" cy="55%" r="40%">
+              <stop offset="0%" stop-color="#F5EBD0" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#C9A14B" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#C9A14B" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#E8C97A"/>
+              <stop offset="100%" stop-color="#C9A14B"/>
+            </linearGradient>
+            <linearGradient id="darkWood" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2A1D14"/>
+              <stop offset="100%" stop-color="#0F0805"/>
+            </linearGradient>
+          </defs>
+
+          <!-- emerging light -->
+          <ellipse id="gateLight" cx="190" cy="280" rx="100" ry="180" fill="url(#lightGrad)"/>
+
+          <!-- back posts (background, behind doors) -->
+          <rect x="85" y="80" width="14" height="380" fill="#0F0805"/>
+          <rect x="281" y="80" width="14" height="380" fill="#0F0805"/>
+
+          <!-- roof beam (yakimono) -->
+          <polygon points="50,80 330,80 350,100 30,100" fill="url(#goldGrad)" stroke="#8B6F2E" stroke-width="1"/>
+          <rect x="50" y="100" width="280" height="14" fill="url(#darkWood)"/>
+          <rect x="60" y="114" width="260" height="6" fill="#1A1410"/>
+
+          <!-- decorative roof curves -->
+          <path d="M 30 100 Q 20 70, 60 60 Q 100 50, 190 50 Q 280 50, 320 60 Q 360 70, 350 100" fill="none" stroke="#C9A14B" stroke-width="2" opacity="0.7"/>
+          <circle cx="190" cy="55" r="6" fill="#E8326C"/>
+
+          <!-- left door -->
+          <g id="gateLeft">
+            <rect x="105" y="120" width="85" height="340" fill="url(#darkWood)" stroke="#3B1551" stroke-width="1"/>
+            <rect x="115" y="130" width="65" height="320" fill="none" stroke="#5B2A86" stroke-width="1" opacity="0.5"/>
+            <!-- panel divisions -->
+            <line x1="115" y1="220" x2="180" y2="220" stroke="#5B2A86" stroke-width="0.5" opacity="0.4"/>
+            <line x1="115" y1="320" x2="180" y2="320" stroke="#5B2A86" stroke-width="0.5" opacity="0.4"/>
+            <!-- handle -->
+            <circle cx="178" cy="290" r="5" fill="url(#goldGrad)"/>
+            <circle cx="178" cy="290" r="2" fill="#3B1551"/>
+          </g>
+
+          <!-- right door -->
+          <g id="gateRight">
+            <rect x="190" y="120" width="85" height="340" fill="url(#darkWood)" stroke="#3B1551" stroke-width="1"/>
+            <rect x="200" y="130" width="65" height="320" fill="none" stroke="#5B2A86" stroke-width="1" opacity="0.5"/>
+            <line x1="200" y1="220" x2="265" y2="220" stroke="#5B2A86" stroke-width="0.5" opacity="0.4"/>
+            <line x1="200" y1="320" x2="265" y2="320" stroke="#5B2A86" stroke-width="0.5" opacity="0.4"/>
+            <circle cx="202" cy="290" r="5" fill="url(#goldGrad)"/>
+            <circle cx="202" cy="290" r="2" fill="#3B1551"/>
+          </g>
+
+          <!-- chains crossing the gate -->
+          <g id="gateChains">
+            <!-- diagonal chain 1 -->
+            <g stroke="#7A7370" stroke-width="3" fill="none">
+              <path d="M 90 180 L 290 380" stroke-linecap="round"/>
+              <path d="M 90 380 L 290 180" stroke-linecap="round"/>
+            </g>
+            <!-- chain links overlay -->
+            <g fill="#9C948F">
+              <ellipse cx="120" cy="200" rx="6" ry="4" transform="rotate(45 120 200)"/>
+              <ellipse cx="145" cy="225" rx="6" ry="4" transform="rotate(45 145 225)"/>
+              <ellipse cx="170" cy="250" rx="6" ry="4" transform="rotate(45 170 250)"/>
+              <ellipse cx="195" cy="275" rx="6" ry="4" transform="rotate(45 195 275)"/>
+              <ellipse cx="220" cy="300" rx="6" ry="4" transform="rotate(45 220 300)"/>
+              <ellipse cx="245" cy="325" rx="6" ry="4" transform="rotate(45 245 325)"/>
+              <ellipse cx="270" cy="350" rx="6" ry="4" transform="rotate(45 270 350)"/>
+
+              <ellipse cx="120" cy="360" rx="6" ry="4" transform="rotate(-45 120 360)"/>
+              <ellipse cx="145" cy="335" rx="6" ry="4" transform="rotate(-45 145 335)"/>
+              <ellipse cx="170" cy="310" rx="6" ry="4" transform="rotate(-45 170 310)"/>
+              <ellipse cx="220" cy="260" rx="6" ry="4" transform="rotate(-45 220 260)"/>
+              <ellipse cx="245" cy="235" rx="6" ry="4" transform="rotate(-45 245 235)"/>
+              <ellipse cx="270" cy="210" rx="6" ry="4" transform="rotate(-45 270 210)"/>
+            </g>
+          </g>
+
+          <!-- padlock at center -->
+          <g id="gatePadlock">
+            <!-- shackle -->
+            <path d="M 175 215 Q 175 195, 190 195 Q 205 195, 205 215 L 205 235 L 198 235 L 198 220 Q 198 205, 190 205 Q 182 205, 182 220 L 182 235 L 175 235 Z" fill="#7A7370" stroke="#3B1551" stroke-width="1"/>
+            <!-- body -->
+            <rect x="166" y="235" width="48" height="42" rx="4" fill="url(#goldGrad)" stroke="#8B6F2E" stroke-width="1.5"/>
+            <circle cx="190" cy="252" r="3" fill="#3B1551"/>
+            <rect x="188" y="252" width="4" height="14" fill="#3B1551"/>
+            <!-- shine -->
+            <rect x="170" y="240" width="8" height="3" fill="#F5EBD0" opacity="0.6" rx="1"/>
+          </g>
+
+          <!-- base stone -->
+          <rect x="40" y="460" width="300" height="20" fill="url(#darkWood)"/>
+          <rect x="30" y="476" width="320" height="8" fill="#0F0805"/>
+        </svg>
+      </div>
+
+      <div class="gate-info">
+        <div class="gate-step">
+          <div class="gate-step-num">01</div>
+          <div class="gate-step-body">
+            <h4>申請フォーム送信</h4>
+            <p>志望理由・二俣で何を動かしたいか・自己紹介をお送りください。</p>
+          </div>
+        </div>
+        <div class="gate-step">
+          <div class="gate-step-num">02</div>
+          <div class="gate-step-body">
+            <h4>代表二名と面談(オンライン30分)</h4>
+            <p>代表・東小太郎と取締役・渡邉斐都の二名と、対話の時間をとります。</p>
+          </div>
+        </div>
+        <div class="gate-step">
+          <div class="gate-step-num">03</div>
+          <div class="gate-step-body">
+            <h4>承認 — 山門が開く</h4>
+            <p>承認連絡後、決済とオリエンテーション。あなたは藩才の中核メンバーになります。</p>
+          </div>
+        </div>
+
+        <button class="gate-cta" id="unlockBtn" onclick="unlockGate()">山門を叩く(申請する)</button>
+        <div class="gate-status" id="gateStatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CORPORATE ============== -->
+<section class="corporate" id="corporate">
+  <div class="section-header">
+    <div class="section-eyebrow">— Corporate Membership</div>
+    <h2 class="section-title">法人会員、藩を支える4つの立場</h2>
+    <p class="section-lead">藩才のコミュニティに、企業として参画する4つの形。<br>採用接点・研修・スポンサーシップとして、機能します。</p>
+  </div>
+
+  <div class="corp-grid">
+    <!-- 助勢 -->
+    <div class="corp-card t1">
+      <div class="corp-tier">Tier 01</div>
+      <div class="corp-kanji">助勢</div>
+      <div class="corp-reading">J O S E I</div>
+      <div class="corp-price">¥10万</div>
+      <div class="corp-price-unit">/ 年</div>
+      <ul class="corp-features">
+        <li>藩才との接点づくり</li>
+        <li>採用イベント告知枠</li>
+        <li>会員コミュニティへの法人露出</li>
+        <li>年1回の二俣訪問</li>
+      </ul>
+    </div>
+
+    <!-- 同志 -->
+    <div class="corp-card t2">
+      <div class="corp-tier">Tier 02</div>
+      <div class="corp-kanji">同志</div>
+      <div class="corp-reading">D O U S H I</div>
+      <div class="corp-price">¥30万</div>
+      <div class="corp-price-unit">/ 年</div>
+      <ul class="corp-features">
+        <li>助勢の全特典</li>
+        <li>藩才チャレンジでの講義権(年1回)</li>
+        <li>会員向け座談会の開催</li>
+        <li>採用候補マッチング(年3名まで)</li>
+      </ul>
+    </div>
+
+    <!-- 旗本 -->
+    <div class="corp-card t3">
+      <div class="corp-tier">Tier 03</div>
+      <div class="corp-kanji">旗本</div>
+      <div class="corp-reading">H A T A M O T O</div>
+      <div class="corp-price">¥100万</div>
+      <div class="corp-price-unit">/ 年</div>
+      <ul class="corp-features">
+        <li>同志の全特典</li>
+        <li>主力スポンサーロゴ掲出</li>
+        <li>研修プログラム共同設計</li>
+        <li>採用候補マッチング 無制限</li>
+        <li>イベントネーミングライツ</li>
+      </ul>
+    </div>
+
+    <!-- 大藩 -->
+    <div class="corp-card t4">
+      <div class="corp-tier">Tier 04</div>
+      <div class="corp-kanji">大藩</div>
+      <div class="corp-reading">D A I H A N</div>
+      <div class="corp-price">¥300万</div>
+      <div class="corp-price-unit">/ 年</div>
+      <ul class="corp-features">
+        <li>旗本の全特典</li>
+        <li>藩才アンバサダー企業</li>
+        <li>共同事業の優先協議権</li>
+        <li>本泉寺 歴史劇 冠スポンサー</li>
+        <li>経営アドバイザリー席</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FUNNEL ============== -->
+<section class="funnel" id="funnel">
+  <div class="section-header">
+    <div class="section-eyebrow">— How to Join</div>
+    <h2 class="section-title">藩才ファネル — 参加の流れ</h2>
+    <p class="section-lead">いきなり花プランに入る必要はありません。<br>無料ワークショップから始めて、自分のペースで育っていく道があります。</p>
+  </div>
+
+  <div class="funnel-flow">
+    <div class="funnel-step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h4>藩才チャレンジ(無料ワークショップ)</h4>
+        <p>金沢大学を中心に開催。月1回・誰でも参加可。</p>
+      </div>
+      <div class="step-price">¥0</div>
+    </div>
+    <div class="funnel-arrow">↓</div>
+    <div class="funnel-step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h4>3ヶ月集中プログラム</h4>
+        <p>本気で挑戦したい人向け。チームでアウトプットを作る。</p>
+      </div>
+      <div class="step-price">¥10,000</div>
+    </div>
+    <div class="funnel-arrow">↓</div>
+    <div class="funnel-step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h4>個人会員(芽 → 茎 → 花)</h4>
+        <p>関わり方の深さに応じて、自分でプランを選ぶ。</p>
+      </div>
+      <div class="step-price">¥2,980〜</div>
+    </div>
+    <div class="funnel-arrow">↓</div>
+    <div class="funnel-step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h4>二俣に通う / 住む / 共同事業</h4>
+        <p>シェアハウス滞在、マイ畑、本泉寺の歴史劇、そして共創。</p>
+      </div>
+      <div class="step-price">∞</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>藩才(ばんざい)</h3>
+      <p>石川県金沢市二俣町を拠点とする<br>関係人口型コミュニティ。<br>株式会社藩才 / 2026年6月設立予定</p>
+    </div>
+    <div class="footer-col">
+      <h4>Membership</h4>
+      <ul>
+        <li><a href="#plans">個人会員</a></li>
+        <li><a href="#gate">花プラン申請</a></li>
+        <li><a href="#corporate">法人会員</a></li>
+        <li><a href="#funnel">参加の流れ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#story">物語</a></li>
+        <li><a href="#">本泉寺について</a></li>
+        <li><a href="#">藩才チャレンジ</a></li>
+        <li><a href="#">クラウドファンディング</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>代表 / 東小太郎</li>
+        <li>取締役 / 渡邉斐都</li>
+        <li><a href="#">お問い合わせ</a></li>
+        <li><a href="#">YouTube 藩才</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 株式会社藩才. All rights reserved.</div>
+    <div>Banzai — A place where life moves.</div>
+  </div>
+</footer>
+
+<!-- ============== MODAL ============== -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  // Form open for 芽 / 茎
+  function openForm(planName, price) {
+    const body = document.getElementById('modalBody');
+    body.innerHTML = `
+      <h3>${planName}に申し込む</h3>
+      <div class="modal-sub">— ${price}</div>
+      <div class="form-group">
+        <label>お名前</label>
+        <input type="text" placeholder="山田 太郎">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>属性</label>
+        <select>
+          <option>学生</option>
+          <option>社会人</option>
+          <option>個人事業主</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>志望理由(任意)</label>
+        <textarea placeholder="藩才で何をしたいですか?"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm(false)">申し込む</button>
+    `;
+    document.getElementById('modal').classList.add('active');
+  }
+
+  // 花プラン申請フォーム(審査制)
+  function openHanaForm() {
+    const body = document.getElementById('modalBody');
+    body.innerHTML = `
+      <h3>花プランの申請</h3>
+      <div class="modal-sub">— 審査制 ¥10,000 / 月</div>
+      <div class="form-group">
+        <label>お名前</label>
+        <input type="text" placeholder="山田 太郎">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>志望理由 *</label>
+        <textarea placeholder="なぜ花プランに参加したいか" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>二俣で何を動かしたいか *</label>
+        <textarea placeholder="自分の挑戦、関わり方、ビジョン" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>自己紹介</label>
+        <textarea placeholder="経歴・興味・スキルなど"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm(true)">申請する(面談へ進む)</button>
+    `;
+    document.getElementById('modal').classList.add('active');
+  }
+
+  function submitForm(isHana) {
+    const body = document.getElementById('modalBody');
+    body.innerHTML = `
+      <div class="modal-success">
+        <div class="check">✓</div>
+        <h3>${isHana ? '申請を受け付けました' : '申し込みありがとうございます'}</h3>
+        <p>
+          ${isHana
+            ? '代表・東小太郎と取締役・渡邉斐都の二名で、内容を拝読します。<br>3営業日以内に、面談日程のご連絡をお送りします。'
+            : '登録メールアドレス宛に、決済とオリエンテーションのご案内をお送りします。<br>藩才へようこそ。'}
+        </p>
+      </div>
+    `;
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+  }
+
+  // Click outside to close
+  document.getElementById('modal').addEventListener('click', (e) => {
+    if (e.target.id === 'modal') closeModal();
+  });
+
+  // Scroll to gate (from 花 card)
+  function scrollToGate() {
+    document.getElementById('gate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Unlock animation
+  let unlocking = false;
+  function unlockGate() {
+    if (unlocking) {
+      // Already unlocked → open form
+      openHanaForm();
+      return;
+    }
+    unlocking = true;
+    const stage = document.getElementById('gateStage');
+    const btn = document.getElementById('unlockBtn');
+    const status = document.getElementById('gateStatus');
+
+    btn.disabled = true;
+    status.textContent = '鎖が震えている...';
+    status.classList.add('visible');
+    stage.classList.add('unlocking');
+
+    setTimeout(() => {
+      status.textContent = '鎖が解けた...';
+    }, 700);
+
+    setTimeout(() => {
+      stage.classList.remove('unlocking');
+      stage.classList.add('opened');
+      status.textContent = '山門が開いた。';
+    }, 1200);
+
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = '申請フォームへ進む →';
+      status.textContent = 'あなたの番です。';
+    }, 2600);
+  }
+</script>
+
+</body>
+</html>
